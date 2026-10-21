@@ -101,7 +101,8 @@
     "build": "node tools/build-client.mjs",
     "watch": "node tools/build-client.mjs --watch",
     "setup": "node tools/setup-modules.mjs",
-    "test": "node tools/verify-generations.mjs && node tools/verify-core.mjs && node tools/verify-zstd.mjs && node tools/verify-rates.mjs && node tools/verify-storage.mjs && node tools/smoke-host.mjs && node tools/smoke-client.mjs && node tools/smoke-render.mjs && node tools/verify-twin.mjs",
+    "verify:docs": "node tools/verify-docs.mjs",
+    "test": "node tools/verify-generations.mjs && node tools/verify-core.mjs && node tools/verify-zstd.mjs && node tools/verify-rates.mjs && node tools/verify-storage.mjs && node tools/smoke-host.mjs && node tools/smoke-client.mjs && node tools/smoke-render.mjs && node tools/verify-twin.mjs && node tools/verify-docs.mjs",
     "prepublishOnly": "npm run build && npm test",
     "twin": "node tools/make-twin.mjs",
     "publish:twin": "npm run twin && npm publish dist/dsh-token-mb"
