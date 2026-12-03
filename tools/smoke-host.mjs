@@ -364,6 +364,13 @@ console.log(`\nafter dispose: routes=${routes.length} (expect 0)`);
       const ok = off.ok === true && off.auth === 'account' && hits.length > 0 && hits.every((h) => h === 'acct-session-token');
       console.log(`  ${ok ? 'PASS' : 'FAIL'} official.ok=${off.ok} auth=${off.auth} reason=${off.reason ?? '-'} 请求数=${hits.length}`);
       if (!ok) smokeFailures += 1;
+      // spec 002 AC3：首屏计时字段必须存在，便于在 Windows 上诊断冷启动耗时
+      const tm = got.payload?.timings ?? {};
+      const timingsOk = typeof tm.scanMs === 'number' && tm.scanMs >= 0
+        && typeof tm.budgetMs === 'number' && tm.budgetMs > 0
+        && typeof tm.officialMs === 'number' && tm.officialMs >= 0;
+      console.log(`  ${timingsOk ? 'PASS' : 'FAIL'} 首屏计时 cold=${tm.cold} budgetMs=${tm.budgetMs} scanMs=${tm.scanMs} officialMs=${tm.officialMs}`);
+      if (!timingsOk) smokeFailures += 1;
     } catch (error) {
       console.log(`  FAIL 官方用量（账号会话）：${error?.message ?? error}`);
       smokeFailures += 1;

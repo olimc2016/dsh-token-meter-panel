@@ -37,6 +37,16 @@
   所以改的是 `files` 本身。
 - 孪生包 `dsh-token-mb` 版本随主包一致，同为 `0.6.7`。
 
+## 0.6.7
+
+- **冷启动首屏加速（Windows 首次打开 7~8 秒 → 约 1.2~1.5 秒）**
+  - 冷启动首次扫描改用 `firstPaintBudgetMs`（默认 1200ms），先出数；剩余历史由面板既有重试自动补齐。
+  - 官方用量在冷启动最多等 `firstOfficialWaitMs`（默认 2000ms），超时先返回本地数据、后台继续取，
+    不再让首屏串行等满 25 秒。
+  - 官方取数失败后 15 秒即可重试（原来会粘满 5 分钟）。
+  - payload 新增 `timings { cold, budgetMs, scanMs, officialMs }`，便于在 Windows 上定位慢在哪一段。
+- 两个新设置项：`firstPaintBudgetMs`、`firstOfficialWaitMs`（面板设置里可改）。
+
 ## 0.6.6
 
 - 面板内直接改设置：预算与低余额提醒阈值可在面板上点击修改（写回 DSH 设置）。
